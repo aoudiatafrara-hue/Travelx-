@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Agence Voyage</title>
+    <link rel="stylesheet" href="dash.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Agence Voyage</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('ajouter')"><i class="fa-solid fa-plus"></i> Ajouter Voyage</a></li>
+                <li><a href="#" onclick="showSection('gerer')"><i class="fa-solid fa-plane"></i> Gérer Voyages</a></li>
+                
+                <li class="logout"><a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        
+        <section id="ajouter" class="admin-section">
+            <div class="card">
+                <h2><i class="fa-solid fa-circle-plus"></i> Ajouter un nouveau voyage</h2>
+                <form action="process_voyage.php" method="POST" enctype="multipart/form-data" class="grid-form">
+                    <div class="input-group">
+                        <label>Destination</label>
+                        <input type="text" name="destination" placeholder="Ex: Paris, France" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Prix (DT)</label>
+                        <input type="number" step="0.01" name="prix" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Date de Départ</label>
+                        <input type="date" name="dateDepart" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Heure de Départ</label>
+                        <input type="time" name="heureDepart" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Date de Retour</label>
+                        <input type="date" name="dateRetour" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Heure de Retour</label>
+                        <input type="time" name="heureRetour" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Places Disponibles</label>
+                        <input type="number" name="places" placeholder="Ex: 50" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Photo de la destination</label>
+                        <input type="file" name="photo" accept="image/*" required>
+                    </div>
+                    <button type="submit" name="submit" class="btn-primary">Enregistrer le Voyage</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="gerer" class="admin-section" style="display:none;">
+            <div class="card">
+                <h2><i class="fa-solid fa-list-check"></i> Liste des Voyages</h2>
+                <p>Ici, vous pouvez afficher la table 'voyages' avec des boutons Modifier/Supprimer.</p>
+                </div>
+        </section>
+
+    </div>
+
+    <script>
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            // Show the selected one
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</body>
+</html>

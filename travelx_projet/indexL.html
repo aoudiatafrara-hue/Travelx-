@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNEXION</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styleL.css">
+</head>
+
+
+
+
+<body>
+
+   <div id="message-container" style="display:none; width: 100%; padding: 15px; text-align: center; font-weight: bold; position: fixed; top: 0; left: 0; z-index: 1000;"></div>
+
+    <div class="login-container" style="margin-top: 60px;"> 
+    <form id="loginForm">
+    </form>
+    </div>
+
+<div class="container">
+
+    
+<div class="form-box login">
+
+    <div id="message-container" style="display:none; padding: 15px; margin-bottom: 20px; border-radius: 5px; text-align: center; font-weight: bold;"></div>
+
+
+    <form action="login.php" method="POST">
+        <p id="error-msg" style="color: #ff4d4d; font-weight: bold; text-align: center; margin-bottom: 10px;"></p>
+        <h1>Connexion</h1>
+        <div class="input-box">
+       <input type="text" name="email" placeholder="Email" required>
+       <i class='bx bxs-envelope'></i>
+</div>
+
+<div class="input-box">
+    <input type="password" name="password" placeholder="Mot de passe" required>
+    <i class='bx bxs-lock'></i>
+</div>
+
+<div class="forgot-link">
+    <a href="forgot_password.php"> Mot de passe oublie? </a>
+</div>
+
+<button type="submit" class="btn"> Se connecter </button>
+
+
+
+
+    </form>
+</div>
+
+
+
+
+
+<div class="form-box register">
+
+    <form action="register.php" method="POST">
+        <p class="msg-affichage" style="color: #ff4d4d; font-weight: bold; text-align: center; margin-bottom: 10px;"></p>
+        <h1>Inscription</h1>
+        <div class="input-box">
+       <input type="text" name="nom" placeholder="Nom d'utilisateur" required>
+       <i class='bx bxs-user'></i>
+</div>
+
+<div class="input-box">
+    <input type="email" name="email" placeholder="Email" required>
+    <i class='bx bxs-envelope'></i>
+</div>
+
+<div class="input-box">
+    <input type="password" name="password" placeholder="Mot de passe" required>
+    <i class='bx bxs-lock'></i>
+</div>
+
+
+
+<button type="submit" class="btn"> S'inscrire </button>
+
+
+
+
+    </form>
+</div>
+
+
+
+<div class="toggle-box">
+<div class="toggle-panel toggle-left">
+    <h1>Bienvenue!</h1>
+    
+    <p>Vous n'avez pas un compte? </p>
+    <button class="btn register-btn"> S'inscrire </button>
+</div>
+
+<div class="toggle-panel toggle-right">
+    <h1>Rebienvenue!</h1>
+    
+    <p>Vous avez deja un compte? </p>
+    <button class="btn login-btn"> Se connecter </button>
+</div>
+
+</div>
+
+
+
+</div>
+<script src="indexL.js"></script>
+<script>
+    // 1. On récupère les paramètres et l'élément de message UNE SEULE FOIS
+    const urlParams = new URLSearchParams(window.location.search);
+    const container = document.getElementById('message-container');
+
+    if (container) {
+        let message = "";
+        let bgColor = "";
+        let textColor = "";
+
+        // 2. On définit le contenu selon le paramètre reçu dans l'URL
+        if (urlParams.get('status') === 'success' || urlParams.get('status') === 'check_email') {
+            message = "✅ Inscription réussie ! Un email de confirmation vous a été envoyé.";
+            bgColor = "#d4edda"; // Vert clair
+            textColor = "#155724";
+        } 
+        else if (urlParams.get('verified') === 'success') {
+            message = "🎉 Félicitations ! Votre compte est activé. Vous pouvez vous connecter.";
+            bgColor = "#d4edda";
+            textColor = "#155724";
+        } 
+        else if (urlParams.get('error') === 'email_exists') {
+            message = "⚠️ Cet email est déjà utilisé par un autre compte.";
+            bgColor = "#f8d7da"; // Rouge clair
+            textColor = "#721c24";
+        }
+        else if (urlParams.get('error') === 'mail_error') {
+            message = "❌ Erreur lors de l'envoi de l'email. Veuillez réessayer.";
+            bgColor = "#f8d7da";
+            textColor = "#721c24";
+        }
+
+        // 3. Si on a un message, on l'affiche dans le container
+        if (message !== "") {
+            container.innerText = message;
+            container.style.backgroundColor = bgColor;
+            container.style.color = textColor;
+            container.style.display = "block";
+
+            // 4. On nettoie l'URL pour éviter que le message revienne au rafraîchissement (F5)
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
+    if (container && urlParams.get('status') === 'success') {
+        // Le message que tu voulais
+        container.innerText = "✅ Inscription réussie ! Votre compte est créé, veuillez vérifier votre email s'il vous plaît.";
+        
+        // Style pour que ce soit joli et visible en haut
+        container.style.backgroundColor = "#d4edda"; // Vert succès
+        container.style.color = "#155724";
+        container.style.borderBottom = "2px solid #c3e6cb";
+        container.style.display = "block";
+
+        // Nettoie l'URL pour que le message disparaisse si on actualise la page
+        window.history.replaceState({}, document.title, window.location.pathname);
+        
+        // Optionnel : faire disparaître le message automatiquement après 8 secondes
+        setTimeout(() => {
+            container.style.display = "none";
+        }, 8000);
+    }if (container && urlParams.get('status') === 'success') {
+        // Le message que tu voulais
+        container.innerText = "✅ Inscription réussie ! Votre compte est créé, veuillez vérifier votre email s'il vous plaît.";
+        
+        // Style pour que ce soit joli et visible en haut
+        container.style.backgroundColor = "#d4edda"; // Vert succès
+        container.style.color = "#155724";
+        container.style.borderBottom = "2px solid #c3e6cb";
+        container.style.display = "block";
+
+        // Nettoie l'URL pour que le message disparaisse si on actualise la page
+        window.history.replaceState({}, document.title, window.location.pathname);
+        
+        // Optionnel : faire disparaître le message automatiquement après 8 secondes
+        setTimeout(() => {
+            container.style.display = "none";
+        }, 8000);
+    }
+</script>
+
+</body>
+</html>
